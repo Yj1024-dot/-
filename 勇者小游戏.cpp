@@ -153,7 +153,7 @@ int main(void)
             continue;
         }
 
-        board[r][c] = MARK;
+        if (board[r][c] != EXIT) board[r][c] = MARK;
         r = nr; c = nc;
         steps++;
         hp -= 1;
@@ -164,7 +164,7 @@ int main(void)
 
         for(k = 0;k < 3;k++){
             if(TP_R[k] == r&&TP_C[k] == c){
-                hp = TP_DMG[k];
+                hp -= TP_DMG[k];
                 printf("你踩到了陷阱，减少 %d 点血量，剩余 %d\n",TP_DMG[k],hp > 0?hp:0);
                 break;
             }
@@ -196,7 +196,7 @@ int main(void)
             }
         }
 
-        if (board[r][c] == EXIT) {
+        if (hp > 0 && board[r][c] == EXIT) {
             printf("你看到了出口的光芒！\n");
             if (hasKey) { printf("你找到了钥匙，打开了出口的门。\n"); won = 1; alive = 0; }
             else printf("你需要找到钥匙才能打开出口的门。\n");
